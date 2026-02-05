@@ -1,0 +1,167 @@
+/* Custom Properties for easy color changes */
+:root {
+  --primary-color: #00d2ff; /* Bright Blue */
+  --secondary-color: #3a7bd5; /* Deep Blue */
+  --accent-color: #ff007a; /* Neon Pink for highlights */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  /* Animated Gradient Background */
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #111);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Animation for the background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fade-in animation for the whole page */
+.container {
+  margin-top: 40px;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navbar Logo with a neon glow */
+.logo {
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* Profile Image with a spinning border */
+.profile {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid transparent;
+  background-image: linear-gradient(white, white), 
+                    linear-gradient(to right, var(--primary-color), var(--accent-color));
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  transition: transform 0.5s ease;
+}
+
+.profile:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Colorful Buttons */
+.buttons a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  text-decoration: none;
+  border-radius: 30px; /* Rounded pill shape */
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+}
+
+.buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+  filter: brightness(1.2);
+}
+
+/* Glassmorphism Effect for Cards */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px); /* Blurs the background behind the card */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+  width: 250px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary-color);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* This is the container that holds all your certificates */
+.activities {
+  display: flex;            /* Turns on the side-by-side layout */
+  flex-wrap: wrap;          /* Allows cards to move to the next row if the screen is small */
+  justify-content: center;  /* Centers the cards horizontally */
+  gap: 20px;                /* Puts a 20px space between each certificate */
+  padding: 40px 20px;
+  max-width: 1200px;        /* Prevents the grid from getting too wide on big screens */
+  margin: 0 auto;           /* Centers the whole container */
+}
+
+/* This styles the individual certificate boxes */
+.card {
+  background: rgba(255, 255, 255, 0.05); /* Modern glass look */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  width: 280px;             /* Fixed width ensures they look like a grid */
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px); /* Lifts the card up when you hover */
+  box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+  border-color: #00d2ff;
+}
+
+.card img {
+  width: 100%;              /* Makes the image fit perfectly inside the card */
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Specific style for the Back Home button to make it stand out */
+.buttons a[href="index.html"] {
+  background: linear-gradient(45deg, #ff007a, #8a2be2); /* Pink to Purple */
+  box-shadow: 0 4px 15px rgba(255, 0, 122, 0.3);
+}
+
+.buttons a[href="index.html"]:hover {
+  box-shadow: 0 8px 25px rgba(255, 0, 122, 0.5);
+  transform: scale(1.05);
+}
+.intro-text {
+  /* This allows the text to spread wider across the screen */
+  max-width: 90%; 
+  width: 1000px; /* Limits it just enough so it doesn't touch the very edges */
+  
+  margin: 20px auto; /* Centers the wide block */
+  
+  /* Spreading the letters and lines for a modern look */
+  line-height: 1.8; 
+  letter-spacing: 0.5px; 
+  
+  font-size: 1.2rem;
+  text-align: center; /* Keeps it balanced */
+  color: #e0e0e0;
+}
